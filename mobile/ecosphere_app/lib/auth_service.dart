@@ -3,8 +3,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 // ─── Supabase credentials ─────────────────────────────────────────────────────
 // Replace with your Supabase project values from:
 // https://app.supabase.com → Project Settings → API
-const kSupabaseUrl  = 'YOUR_SUPABASE_PROJECT_URL';
-const kSupabaseAnon = 'YOUR_SUPABASE_ANON_KEY';
+const kSupabaseUrl  = 'https://rqxrkspzuarkgmwnextz.supabase.co';
+const kSupabaseAnon = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxeHJrc3B6dWFya2dtd25leHR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNzkwMzQsImV4cCI6MjA5Mzk1NTAzNH0.GKlBlLTmYvRgWRgvw7QFCXVt1wUqgfGLt3UNBGKjLg0';
 
 // ─── Auth Service ─────────────────────────────────────────────────────────────
 class AuthService {

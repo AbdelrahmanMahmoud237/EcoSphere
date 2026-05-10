@@ -7,6 +7,7 @@ import 'app_state.dart';
 import 'gemini_service.dart';
 import 'session_store.dart';
 import 'carbon_engine.dart';
+import 'cloud_store.dart';
 
 class BillScreen extends StatefulWidget {
   const BillScreen({super.key});
@@ -161,7 +162,8 @@ class _BillScreenState extends State<BillScreen> with TickerProviderStateMixin {
           calsBurned: 0,
         ),
       );
-      SessionStore().addSession(session);
+      await SessionStore().addSession(session);
+      await CloudStore.syncSession(session);
     }
   }
 

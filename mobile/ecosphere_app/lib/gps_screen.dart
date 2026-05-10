@@ -8,6 +8,9 @@ import 'theme.dart';
 import 'painters.dart';
 import 'widgets.dart';
 import 'app_state.dart';
+import 'session_store.dart';
+import 'cloud_store.dart';
+import 'carbon_engine.dart';
 
 class GpsScreen extends StatefulWidget {
   const GpsScreen({super.key});
@@ -125,18 +128,50 @@ class _GpsScreenState extends State<GpsScreen> with TickerProviderStateMixin {
       
       // Save to global state if we actually tracked some distance
       if (_distanceM > 10) { 
+        final km = _distanceM / 1000;
         AppState().addActivity(
           ActivityRecord(
             icon: Icons.directions_walk_rounded, 
             color: kPrimary,
             title: 'GPS Session',
-            subtitle: '${(_distanceM / 1000).toStringAsFixed(2)} km · Just now',
+            subtitle: '${km.toStringAsFixed(2)} km · Just now',
             impact: '+${_co2Earned.toStringAsFixed(2)} kg',
             tag: 'GPS',
           ),
           _co2Earned,
-          _distanceM / 1000,
+          km,
         );
+        
+        final session = VerificationSession(
+          id: 'gps_${DateTime.now().millisecondsSinceEpoch}',
+          timestamp: DateTime.now(),
+          mode: _mode,
+          distanceKm: km,
+          durationSeconds: _seconds,
+          avgSpeedKmh: (km / (_seconds / 3600)).isFinite ? (km / (_seconds / 3600)) : 0,
+          maxSpeedKmh: 0,
+          cadenceStepsMin: 0,
+          jerkMagnitude: 0,
+          accelVariance: 0,
+          stepCount: 0,
+          altitudeDeltaM: 0,
+          aiConfidence: _aiConfidence,
+          spoofRisk: 'None',
+          verificationTag: 'AI GPS',
+          aiExplanation: 'Verified movement via GPS and sensors.',
+          carbon: CarbonResult(
+            savedKg: _co2Earned,
+            carEquivKg: _co2Emitted,
+            yourEmissionsKg: _co2Emitted,
+            treeDays: _co2Earned / 0.022,
+            peakFactor: 1.0,
+            confidence: _aiConfidence,
+            modeLabel: _mode,
+            calsBurned: 0,
+          ),
+        );
+        await SessionStore().addSession(session);
+        await CloudStore.syncSession(session);
       }
       
       setState(() { _isTracking = false; _speed = 0; _mode = 'idle'; _aiConfidence = 0.0; _distanceM = 0; _motorizedDistanceM = 0; _seconds = 0; });
