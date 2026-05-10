@@ -1,0 +1,50 @@
+# ── Node / SvelteKit ──────────────────────────────────────────
+node_modules
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+
+# ── Environment / Secrets ─────────────────────────────────────
+.env
+.env.*
+!.env.example
+!.env.test
+
+# ── Vite ──────────────────────────────────────────────────────
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# ── OS ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Flutter / Dart ────────────────────────────────────────────
+mobile/ecosphere_app/.dart_tool/
+mobile/ecosphere_app/.flutter-plugins
+mobile/ecosphere_app/.flutter-plugins-dependencies
+mobile/ecosphere_app/.packages
+mobile/ecosphere_app/build/
+mobile/ecosphere_app/pubspec.lock
+
+# ── Android build ─────────────────────────────────────────────
+mobile/ecosphere_app/android/.gradle/
+mobile/ecosphere_app/android/app/build/
+mobile/ecosphere_app/android/local.properties
+mobile/ecosphere_app/android/key.properties
+*.jks
+*.keystore
+
+# ── iOS ───────────────────────────────────────────────────────
+mobile/ecosphere_app/ios/Pods/
+mobile/ecosphere_app/ios/.symlinks/
+mobile/ecosphere_app/ios/Flutter/Flutter.framework
+mobile/ecosphere_app/ios/Flutter/Flutter.podspec
+
+# ── IDEs ──────────────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.iml
+.qodo/

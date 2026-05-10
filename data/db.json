@@ -1,0 +1,102 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Sarah Green",
+      "impact": 2460.3,
+      "actions_count": 146,
+      "badges": 8
+    },
+    {
+      "id": "user-2",
+      "name": "EcoTom",
+      "impact": 2120,
+      "actions_count": 98,
+      "badges": 6
+    },
+    {
+      "id": "user-3",
+      "name": "Planeteer",
+      "impact": 1980,
+      "actions_count": 124,
+      "badges": 5
+    },
+    {
+      "id": "user-4",
+      "name": "LeafWatcher",
+      "impact": 1540,
+      "actions_count": 85,
+      "badges": 4
+    },
+    {
+      "id": "user-5",
+      "name": "SolarScribe",
+      "impact": 1420,
+      "actions_count": 72,
+      "badges": 4
+    },
+    {
+      "id": "user-6",
+      "name": "EarthFirst",
+      "impact": 1210,
+      "actions_count": 64,
+      "badges": 3
+    }
+  ],
+  "actions": [
+    {
+      "id": "act-1",
+      "userId": "user-1",
+      "category": "Transport",
+      "amount": "12km",
+      "impact": 2.4,
+      "timestamp": "2026-05-08T10:00:00Z",
+      "icon": "🚗"
+    },
+    {
+      "id": "act-2",
+      "userId": "user-2",
+      "category": "Recycling",
+      "amount": "3kg",
+      "impact": 1.5,
+      "timestamp": "2026-05-08T09:30:00Z",
+      "icon": "♻️"
+    },
+    {
+      "id": "act-1778244637272",
+      "userId": "user-1",
+      "category": "Transport",
+      "amount": "20km",
+      "impact": 4,
+      "icon": "🚗",
+      "timestamp": "2026-05-08T12:50:37.272Z"
+    },
+    {
+      "id": "act-1778244643707",
+      "userId": "user-1",
+      "category": "Diet",
+      "amount": "1meals",
+      "impact": 0.8,
+      "icon": "🥗",
+      "timestamp": "2026-05-08T12:50:43.707Z"
+    },
+    {
+      "id": "act-1778244647962",
+      "userId": "user-1",
+      "category": "Waste",
+      "amount": "3kg",
+      "impact": 1.5,
+      "icon": "♻️",
+      "timestamp": "2026-05-08T12:50:47.962Z"
+    },
+    {
+      "id": "act-1778248350454",
+      "userId": "user-1",
+      "category": "Transport",
+      "amount": "20km",
+      "impact": 4,
+      "icon": "🚗",
+      "timestamp": "2026-05-08T13:52:30.454Z"
+    }
+  ]
+}
